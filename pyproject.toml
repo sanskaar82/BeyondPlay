@@ -1,0 +1,41 @@
+[project]
+name = "beyondplay"
+version = "1.0.0"
+description = "A computer vision-based football analytics application that analyses player tracking and off-ball movements to uncover tactical patterns."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "AGPL-3.0-or-later" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+extend-exclude = [".venv", "data", "models"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF100"]
+ignore = ["E501", "B905", "SIM108", "SIM102", "B023", "E731", "E741", "SIM103"]
+
+[tool.ruff.format]
+quote-style = "double"
+skip-magic-trailing-comma = false
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = true
+exclude = ["tests/", ".venv/", "data/"]
+
+# pandas-stubs types itertuples()/groupby() scalars as a huge union; those are stub limitations, not bugs.
+[[tool.mypy.overrides]]
+module = ["offball.render", "offball.report", "offball.possession", "offball.tracking", "offball.analytics.frames", "offball.analytics.stats", "offball.pipeline", "offball.loader", "offball.demo", "offball.viz", "offball.db"]
+disable_error_code = ["arg-type", "misc", "operator", "str-bytes-safe", "type-var", "index", "assignment", "call-arg", "var-annotated", "union-attr"]
+
+[[tool.mypy.overrides]]
+module = ["app.*"]
+ignore_errors = true

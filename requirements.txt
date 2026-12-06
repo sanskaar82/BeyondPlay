@@ -1,0 +1,10 @@
+# Runtime dependencies (Windows / Linux / macOS, Python 3.10 - 3.13)
+ultralytics>=8.3.0        # YOLO11 detection/pose + ByteTrack (AGPL-3.0, see docs/MODELS.md)
+opencv-python>=4.9        # video I/O, optical flow, drawing
+imageio-ffmpeg>=0.5       # bundled ffmpeg binary -> browser-playable H.264 output
+numpy>=1.26
+scipy>=1.11
+pandas>=2.1
+streamlit>=1.40
+plotly>=5.24
+psutil>=5.9               # worker-process supervision (also an ultralytics dependency)
